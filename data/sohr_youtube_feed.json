@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1796009450,
+  "generatedAtEpoch": 1796053220,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -9,6 +9,16 @@
       "avatarUrl": "",
       "channelUrl": "https://www.youtube.com/@T2x2_stream",
       "videos": [
+        {
+          "videoId": "6P2slXu2akY",
+          "title": "ФИНАЛ | T2x2 ИГРАЕТ В Grand Theft Auto VI #10",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 20972,
+          "thumbnailUrl": "https://i.ytimg.com/vi/6P2slXu2akY/hqdefault.jpg"
+        },
         {
           "videoId": "V1z4WelSxeM",
           "title": "What do these 3 pictures have in common? Logic and association test (50 levels) / EMOJI COOL | T2...",
@@ -298,16 +308,6 @@
           "publishedLabel": "",
           "durationSeconds": 1714,
           "thumbnailUrl": "https://i.ytimg.com/vi/k_547KreFrA/hqdefault.jpg"
-        },
-        {
-          "videoId": "CgIkxdW-Ipg",
-          "title": "ТРЕВОР ФИЛИПС ИНДАСТРИЗ | T2x2 ИГРАЕТ В Grand Theft Auto V #2",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 7429,
-          "thumbnailUrl": "https://i.ytimg.com/vi/CgIkxdW-Ipg/hqdefault.jpg"
         }
       ]
     },
