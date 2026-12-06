@@ -216,3 +216,19 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 [+26s] archive checksum OK
 [+26s] $ tar -xzf mb-src.tar.gz -C mb-src
 
+
+
+
+[moonlightbae-build 11b4f93] Moonlightbae sources ready
+ 2 files changed, 218 insertions(+), 2 deletions(-)
+
+[+27s] status pushed to branch
+[+27s] $ curl -fsSL https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz -o node22.tar.xz && tar -xJf node22.tar.xz -C . && mv node-v22.12.0-linux-x64 node22
+[+28s] $ curl -fsSL https://nodejs.org/dist/v22.12.0/win-x64/node.exe -o node-win.exe
+[+28s] $ curl -fsSL https://nodejs.org/dist/v22.12.0/LICENSE -o LICENSE.node
+curl: (22) The requested URL returned error: 404
+[+29s] BUILD FAILED: Command failed (code 22): curl -fsSL https://nodejs.org/dist/v22.12.0/LICENSE -o LICENSE.node
+--- stderr tail ---
+curl: (22) The requested URL returned error: 404
+
+
