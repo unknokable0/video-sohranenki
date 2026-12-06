@@ -220,3 +220,10 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 [+42s] tmpfiles try 4 failed: page HTTP 404
 [+42s] BUILD FAILED: page HTTP 404
 
+
+
+
+[moonlightbae-build a29eefd] Moonlightbae build FAILED
+ 2 files changed, 223 insertions(+), 2 deletions(-)
+
+[+44s] status pushed to branch
