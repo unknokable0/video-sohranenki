@@ -1,4 +1,6 @@
 {
-  "status": "frontend-built",
-  "at": "2026-12-06T16:00:24.075Z"
+  "status": "rust-built",
+  "at": "2026-12-06T16:02:56.846Z",
+  "exe": "moonlightbae.exe",
+  "bytes": 26081969
 }
