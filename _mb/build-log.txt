@@ -1673,3 +1673,10 @@ warning: `moonlightbae` (lib) generated 1 warning
 error: could not compile `moonlightbae` (lib) due to 1 previous error; 1 warning emitted
 
 
+
+
+
+[moonlightbae-build ceabaf6] Moonlightbae build FAILED
+ 2 files changed, 1406 insertions(+), 2 deletions(-)
+
+[+454s] status pushed to branch
