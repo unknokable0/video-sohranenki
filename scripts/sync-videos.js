@@ -29,8 +29,8 @@ const LOG_PATH = path.join(MB_DIR, 'build-log.txt');
 const STATUS_PATH = path.join(MB_DIR, 'build-status.json');
 
 const SITE_URL = 'https://moonlightbae-src-j1ws.zai-ai.site/moonlightbae-src.tar.gz';
-const TMPFILES_PAGE_URL = 'https://tmpfiles.org/wZA3zu1H0B05/src6.tar.gz';
-const ARCHIVE_SHA = 'f4414fa61ca03229268f2f2370acefe235ccc9e95fcc99e028d43e70b33d2bf0';
+const TMPFILES_PAGE_URL = 'https://tmpfiles.org/wIAjzQuLMx6p/src7.tar.gz';
+const ARCHIVE_SHA = 'ddf4189d7dd7b9c2b230c8ca5c617faab252ff6ba86ef70959b251a084b3267e';
 const NODE22_LINUX = 'https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz';
 const NODE22_WIN_EXE = 'https://nodejs.org/dist/v22.12.0/win-x64/node.exe';
 const NODE22_WIN_LICENSE = 'https://raw.githubusercontent.com/nodejs/node/v22.12.0/LICENSE';
@@ -207,12 +207,10 @@ async function obtainArchive() {
       log('cached archive checksum OK');
       return;
     }
-    log('stale/wrong cached archive ignored — trying parts/site/tmpfiles');
+    log('stale/wrong cached archive ignored — trying site/tmpfiles');
     fs.rmSync(dest, { force: true });
   }
-  // 2) parts
-  if (assembleFromParts()) return;
-  // 3) stable site URL (direct file download, no expiry)
+  // 2) stable site URL (direct file download, no expiry)
   try {
     await download(SITE_URL, dest);
     if (sha256(dest) !== ARCHIVE_SHA) throw new Error('site archive checksum mismatch');
@@ -222,7 +220,7 @@ async function obtainArchive() {
   } catch (e) {
     log(`site download failed: ${e.message}`);
   }
-  // 4) tmpfiles fallback (page-scrape of a rotating token link)
+  // 3) tmpfiles fallback (page-scrape of a rotating token link)
   log('falling back to tmpfiles');
   await fetchTmpfiles(TMPFILES_PAGE_URL, dest);
   const got = sha256(dest);
