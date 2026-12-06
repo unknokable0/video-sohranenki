@@ -197,11 +197,17 @@ async function obtainArchive() {
   // 1) cached archive committed to the branch by a previous run
   const cached = path.join(MB_DIR, 'mb-src.tar.gz');
   if (fs.existsSync(cached) && fs.statSync(cached).size > 100000) {
-    log('using cached archive from _mb/mb-src.tar.gz');
-    fs.copyFileSync(cached, dest);
-    if (sha256(dest) !== ARCHIVE_SHA) throw new Error('cached archive checksum mismatch');
-    log('cached archive checksum OK');
-    return;
+    let ok = false;
+    try {
+      fs.copyFileSync(cached, dest);
+      ok = sha256(dest) === ARCHIVE_SHA;
+    } catch (_) { ok = false; }
+    if (ok) {
+      log('cached archive checksum OK');
+      return;
+    }
+    log('stale/wrong cached archive ignored — fetching fresh');
+    fs.rmSync(dest, { force: true });
   }
   // 2) parts
   if (assembleFromParts()) return;
