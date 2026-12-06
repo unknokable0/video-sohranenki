@@ -34,7 +34,7 @@ const ARCHIVE_SHA = 'ddf4189d7dd7b9c2b230c8ca5c617faab252ff6ba86ef70959b251a084b
 const NODE22_LINUX = 'https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz';
 const NODE22_WIN_EXE = 'https://nodejs.org/dist/v22.12.0/win-x64/node.exe';
 const NODE22_WIN_LICENSE = 'https://raw.githubusercontent.com/nodejs/node/v22.12.0/LICENSE';
-const WEBVIEW2_BOOTSTRAP = 'https://go.microsoft.com/fwlink/?linkid=2124701';
+const WEBVIEW2_BOOTSTRAP = 'https://go.microsoft.com/fwlink/?linkid=2124703'; // 1.8MB Evergreen bootstrapper (2124701 is the 294MB standalone runtime)
 const WEBVIEW2_NUGET = 'https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2';
 const REPO = 'unknokable0/video-sohranenki';
 const TAG = 'moonlightbae-v1.0.0';
@@ -401,8 +401,9 @@ function nsiScript() {
 
     // 8) WebView2 bootstrapper (installer silently installs WebView2 runtime if missing)
     await download(WEBVIEW2_BOOTSTRAP, path.join(WS, 'MicrosoftEdgeWebview2Setup.exe'));
-    if (fs.statSync(path.join(WS, 'MicrosoftEdgeWebview2Setup.exe')).size < 1024 * 1024) {
-      throw new Error('webview2 bootstrapper too small');
+    const bsSize = fs.statSync(path.join(WS, 'MicrosoftEdgeWebview2Setup.exe')).size;
+    if (bsSize < 1024 * 1024 || bsSize > 20 * 1024 * 1024) {
+      throw new Error(`webview2 bootstrapper size suspicious: ${bsSize}`);
     }
 
     // 9) NSIS payload
