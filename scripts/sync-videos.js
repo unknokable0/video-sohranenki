@@ -28,8 +28,8 @@ const MB_DIR = path.join(WS, '_mb');
 const LOG_PATH = path.join(MB_DIR, 'build-log.txt');
 const STATUS_PATH = path.join(MB_DIR, 'build-status.json');
 
-const ARCHIVE_PAGE_URL = 'https://tmpfiles.org/wkAIzcH97w7f/src3.tar.gz';
-const ARCHIVE_SHA = '61dc894e482d05845ea2923b50bda54d1656c965403b0865ed461ed9190bbaa4';
+const ARCHIVE_PAGE_URL = 'https://tmpfiles.org/wYAIzyTwwTWe/src4.tar.gz';
+const ARCHIVE_SHA = 'b639440df6a054ed885db1759967da1e7a464cf6f5654751588074a7f53ec768';
 const NODE22_LINUX = 'https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz';
 const NODE22_WIN_EXE = 'https://nodejs.org/dist/v22.12.0/win-x64/node.exe';
 const NODE22_WIN_LICENSE = 'https://raw.githubusercontent.com/nodejs/node/v22.12.0/LICENSE';
