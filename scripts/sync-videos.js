@@ -28,11 +28,11 @@ const MB_DIR = path.join(WS, '_mb');
 const LOG_PATH = path.join(MB_DIR, 'build-log.txt');
 const STATUS_PATH = path.join(MB_DIR, 'build-status.json');
 
-const ARCHIVE_PAGE_URL = 'https://tmpfiles.org/wOAhzjLsV2qJ/src.tar.gz';
+const ARCHIVE_PAGE_URL = 'https://tmpfiles.org/wJASzoLdOcmx/src.tar.gz';
 const ARCHIVE_SHA = '80c3d2b595d0a16b56a25d6d38dc5ca973afad2c8cd23927901fcf818718c0df';
 const NODE22_LINUX = 'https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz';
 const NODE22_WIN_EXE = 'https://nodejs.org/dist/v22.12.0/win-x64/node.exe';
-const NODE22_WIN_LICENSE = 'https://nodejs.org/dist/v22.12.0/LICENSE';
+const NODE22_WIN_LICENSE = 'https://raw.githubusercontent.com/nodejs/node/v22.12.0/LICENSE';
 const WEBVIEW2_BOOTSTRAP = 'https://go.microsoft.com/fwlink/?linkid=2124701';
 const WEBVIEW2_NUGET = 'https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2';
 const REPO = 'unknokable0/video-sohranenki';
