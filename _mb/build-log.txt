@@ -928,3 +928,12 @@ loader: webview2pkg/runtimes/win-x64/native/WebView2Loader.dll
 [+211s] $ cd "/home/runner/work/video-sohranenki/video-sohranenki/build/nsis" && makensis -V2 installer.nsi
 [+368s] INSTALLER OK: /home/runner/work/video-sohranenki/video-sohranenki/build/nsis/Moonlightbae-Setup-1.0.0-x64.exe (325334658 bytes) sha256=083eab77179bc808d61011cc82aef0bf520e925e33ccf614c0cb4b53589ac65c
 
+
+
+
+[moonlightbae-build dccc7e5] Moonlightbae build succeeded
+ 2 files changed, 23 insertions(+), 4 deletions(-)
+
+[+370s] status pushed to branch
+[+381s] asset uploaded: Moonlightbae-Setup-1.0.0-x64.exe
+[+381s] RELEASE: https://github.com/unknokable0/video-sohranenki/releases/tag/moonlightbae-v1.0.0
