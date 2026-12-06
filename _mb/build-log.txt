@@ -211,3 +211,58 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 [+23s] cached archive checksum OK
 [+23s] $ tar -xzf mb-src.tar.gz -C mb-src
 
+
+
+
+[moonlightbae-build e964084] Moonlightbae sources ready
+ 2 files changed, 213 insertions(+), 2 deletions(-)
+
+[+25s] status pushed to branch
+[+25s] $ curl -fsSL https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz -o node22.tar.xz && tar -xJf node22.tar.xz -C . && mv node-v22.12.0-linux-x64 node22
+[+26s] $ curl -fsSL https://nodejs.org/dist/v22.12.0/win-x64/node.exe -o node-win.exe
+[+27s] $ curl -fsSL https://raw.githubusercontent.com/nodejs/node/v22.12.0/LICENSE -o LICENSE.node
+[+27s] $ rustup target add x86_64-pc-windows-gnu
+info: downloading component rust-std
+[+29s] $ cd "/home/runner/work/video-sohranenki/video-sohranenki/mb-src/nexus-ai" && npm ci --no-audit --no-fund
+
+added 89 packages in 3s
+[+32s] $ cd "/home/runner/work/video-sohranenki/video-sohranenki/mb-src/nexus-ai" && npm run build
+
+> moonlightbae@1.0.0 build
+> npm run build:siwc && npm run typecheck && npm run bundle:sidecar && vite build
+
+
+> moonlightbae@1.0.0 build:siwc
+> tsc -p third_party/siwc-devkit/packages/local/tsconfig.json && tsc -p third_party/siwc-devkit/packages/react/tsconfig.json && node third_party/siwc-devkit/packages/react/scripts/copy-styles.mjs
+
+
+> moonlightbae@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> moonlightbae@1.0.0 bundle:sidecar
+> esbuild sidecar/agent.mjs --bundle --platform=node --format=esm --target=node22 --legal-comments=external --outfile=src-tauri/resources/agent.mjs
+
+[36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 95 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                   [39m[1m[2m  0.40 kB[22m[1m[22m[2m │ gzip:   0.27 kB[22m
+[2mdist/[22m[2massets/[22m[32mchatgpt-button-black-21-BSM5F-kM.svg  [39m[1m[2m  4.21 kB[22m[1m[22m[2m │ gzip:   1.96 kB[22m
+[2mdist/[22m[2massets/[22m[32mchatgpt-button-white-21-Cu_-3mVc.svg  [39m[1m[2m  4.21 kB[22m[1m[22m[2m │ gzip:   1.96 kB[22m
+[2mdist/[22m[2massets/[22m[32mopen-sans-latin-BEhAMRCF.woff2        [39m[1m[2m 42.96 kB[22m[1m[22m
+[2mdist/[22m[2massets/[22m[32minter-latin-8kRkwJBP.woff2            [39m[1m[2m 48.43 kB[22m[1m[22m
+[2mdist/[22m[2massets/[22m[35mindex-BP_Veqdn.css                    [39m[1m[2m 31.52 kB[22m[1m[22m[2m │ gzip:   6.89 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-B4tlj2Z4.js                     [39m[1m[33m547.37 kB[39m[22m[2m │ gzip: 177.22 kB[22m
+[32m✓ built in 1.17s[39m
+
+  src-tauri/resources/agent.mjs  1.1mb ⚠️
+
+⚡ Done in 56ms
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+
