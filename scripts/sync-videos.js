@@ -6,12 +6,12 @@
 // which checks out THIS branch and runs `node scripts/sync-videos.js` on ubuntu-latest.
 // GITHUB_TOKEN has contents:write; actions/checkout persists git credentials.
 //
-// Source delivery: prefers _mb/src.part-01..15 (base64) if present in the checkout;
-// otherwise downloads the tarball via tmpfiles.org (page-scrape of a fresh token link,
-// SHA256-gated). Builds frontend+sidecar, cross-compiles Tauri 2 to Windows
-// (x86_64-pc-windows-gnu, falls back to cargo-xwin/MSVC), assembles a REAL NSIS
-// installer (makensis) with WebView2 bootstrapper/shortcuts/uninstaller, publishes
-// Release moonlightbae-v1.0.0, and pushes _mb/build-status.json + _mb/build-log.txt.
+// Source delivery: cached _mb/mb-src.tar.gz → _mb/src.part-01..15 → tmpfiles.org
+// (page-scrape of a fresh token link, SHA256-gated). Builds frontend+sidecar,
+// cross-compiles Tauri 2 to Windows (x86_64-pc-windows-gnu, falls back to
+// cargo-xwin/MSVC), assembles a REAL NSIS installer (makensis) with WebView2
+// bootstrapper/shortcuts/uninstaller, publishes Release moonlightbae-v1.0.0,
+// and pushes _mb/build-status.json + _mb/build-log.txt back to this branch.
 
 'use strict';
 
@@ -28,8 +28,8 @@ const MB_DIR = path.join(WS, '_mb');
 const LOG_PATH = path.join(MB_DIR, 'build-log.txt');
 const STATUS_PATH = path.join(MB_DIR, 'build-status.json');
 
-const ARCHIVE_PAGE_URL = 'https://tmpfiles.org/wJASzoLdOcmx/src.tar.gz';
-const ARCHIVE_SHA = '80c3d2b595d0a16b56a25d6d38dc5ca973afad2c8cd23927901fcf818718c0df';
+const ARCHIVE_PAGE_URL = 'https://tmpfiles.org/woALzMHml98o/src2.tar.gz';
+const ARCHIVE_SHA = '42ac4601d594dc19a07caec846f4950c6df859637c29139a580c7f73ee7f1b9f';
 const NODE22_LINUX = 'https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz';
 const NODE22_WIN_EXE = 'https://nodejs.org/dist/v22.12.0/win-x64/node.exe';
 const NODE22_WIN_LICENSE = 'https://raw.githubusercontent.com/nodejs/node/v22.12.0/LICENSE';
@@ -194,11 +194,24 @@ function assembleFromParts() {
 async function obtainArchive() {
   fs.mkdirSync(MB_DIR, { recursive: true });
   const dest = path.join(WS, 'mb-src.tar.gz');
+  // 1) cached archive committed to the branch by a previous run
+  const cached = path.join(MB_DIR, 'mb-src.tar.gz');
+  if (fs.existsSync(cached) && fs.statSync(cached).size > 100000) {
+    log('using cached archive from _mb/mb-src.tar.gz');
+    fs.copyFileSync(cached, dest);
+    if (sha256(dest) !== ARCHIVE_SHA) throw new Error('cached archive checksum mismatch');
+    log('cached archive checksum OK');
+    return;
+  }
+  // 2) parts
   if (assembleFromParts()) return;
-  log('no complete parts set in _mb/ — falling back to tmpfiles download');
+  // 3) tmpfiles
+  log('no cached archive or parts — downloading via tmpfiles');
   await fetchTmpfiles(ARCHIVE_PAGE_URL, dest);
   const got = sha256(dest);
   if (got !== ARCHIVE_SHA) throw new Error(`Archive checksum mismatch: ${got} != ${ARCHIVE_SHA}`);
+  // cache for future runs (committed with next status push)
+  try { fs.copyFileSync(dest, path.join(MB_DIR, 'mb-src.tar.gz')); log('archive cached to _mb/ for future runs'); } catch (_) {}
   log('archive checksum OK');
 }
 
@@ -353,7 +366,7 @@ function nsiScript() {
     } catch (e) {
       log(`gnu build FAILED: ${e.message.slice(-3000)}`);
       log('falling back to cargo-xwin (MSVC)...');
-      sh(`cd "${APP}/src-tauri" && cargo install cargo-xwin --locked && cargo xwin build --release --target x86_64-pc-windows-msvc -p moonlightbae`, {
+      sh(`cd "${APP}/src-tauri" && rustup target add x86_64-pc-windows-msvc && cargo install cargo-xwin --locked && cargo xwin build --release --target x86_64-pc-windows-msvc -p moonlightbae`, {
         env: { ...process.env, ...pathEnv },
       });
       exePath = collectExes(targetDir, 'x86_64-pc-windows-msvc');
