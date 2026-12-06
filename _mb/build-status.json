@@ -1,5 +1,4 @@
 {
-  "status": "failed",
-  "finishedAt": "2026-12-06T03:39:49.844Z",
-  "error": "Command failed (code 22): curl -fsSL https://nodejs.org/dist/v22.12.0/LICENSE -o LICENSE.node\n--- stderr tail ---\ncurl: (22) The requested URL returned error: 404\n"
+  "status": "started",
+  "startedAt": "2026-12-06T03:43:31.819Z"
 }
