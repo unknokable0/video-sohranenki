@@ -1,5 +1,4 @@
 {
-  "status": "failed",
-  "finishedAt": "2026-12-06T14:44:37.201Z",
-  "error": "page HTTP 404"
+  "status": "started",
+  "startedAt": "2026-12-06T14:59:19.085Z"
 }
