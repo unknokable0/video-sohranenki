@@ -1,0 +1,2 @@
+[+0s] Moonlightbae builder started. workspace=/home/runner/work/video-sohranenki/video-sohranenki
+
