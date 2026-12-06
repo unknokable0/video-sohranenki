@@ -6,12 +6,12 @@
 // which checks out THIS branch and runs `node scripts/sync-videos.js` on ubuntu-latest.
 // GITHUB_TOKEN has contents:write; actions/checkout persists git credentials.
 //
-// Source delivery: cached _mb/mb-src.tar.gz → _mb/src.part-01..15 → tmpfiles.org
-// (page-scrape of a fresh token link, SHA256-gated). Builds frontend+sidecar,
-// cross-compiles Tauri 2 to Windows (x86_64-pc-windows-gnu, falls back to
-// cargo-xwin/MSVC), assembles a REAL NSIS installer (makensis) with WebView2
-// bootstrapper/shortcuts/uninstaller, publishes Release moonlightbae-v1.0.0,
-// and pushes _mb/build-status.json + _mb/build-log.txt back to this branch.
+// Source delivery: cached _mb/mb-src.tar.gz → stable site URL (SHA256-gated) →
+// tmpfiles.org fallback. Builds frontend+sidecar, cross-compiles Tauri 2 to Windows
+// (x86_64-pc-windows-gnu, falls back to cargo-xwin/MSVC), assembles a REAL NSIS
+// installer (makensis) with WebView2 bootstrapper/shortcuts/uninstaller, publishes
+// Release moonlightbae-v1.0.0, and pushes _mb/build-status.json + _mb/build-log.txt
+// back to this branch.
 
 'use strict';
 
@@ -28,8 +28,9 @@ const MB_DIR = path.join(WS, '_mb');
 const LOG_PATH = path.join(MB_DIR, 'build-log.txt');
 const STATUS_PATH = path.join(MB_DIR, 'build-status.json');
 
-const ARCHIVE_PAGE_URL = 'https://tmpfiles.org/wYAIzyTwwTWe/src4.tar.gz';
-const ARCHIVE_SHA = 'b639440df6a054ed885db1759967da1e7a464cf6f5654751588074a7f53ec768';
+const SITE_URL = 'https://moonlightbae-src-j1ws.zai-ai.site/moonlightbae-src.tar.gz';
+const TMPFILES_PAGE_URL = 'https://tmpfiles.org/wZA3zu1H0B05/src6.tar.gz';
+const ARCHIVE_SHA = 'f4414fa61ca03229268f2f2370acefe235ccc9e95fcc99e028d43e70b33d2bf0';
 const NODE22_LINUX = 'https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz';
 const NODE22_WIN_EXE = 'https://nodejs.org/dist/v22.12.0/win-x64/node.exe';
 const NODE22_WIN_LICENSE = 'https://raw.githubusercontent.com/nodejs/node/v22.12.0/LICENSE';
@@ -39,7 +40,7 @@ const REPO = 'unknokable0/video-sohranenki';
 const TAG = 'moonlightbae-v1.0.0';
 const ASSET_NAME = 'Moonlightbae-Setup-1.0.0-x64.exe';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
-const EXPECTED_PARTS = 15;
+const EXPECTED_PARTS = 10;
 
 const logBuf = [];
 let t0 = Date.now();
@@ -206,17 +207,26 @@ async function obtainArchive() {
       log('cached archive checksum OK');
       return;
     }
-    log('stale/wrong cached archive ignored — fetching fresh');
+    log('stale/wrong cached archive ignored — trying parts/site/tmpfiles');
     fs.rmSync(dest, { force: true });
   }
   // 2) parts
   if (assembleFromParts()) return;
-  // 3) tmpfiles
-  log('no cached archive or parts — downloading via tmpfiles');
-  await fetchTmpfiles(ARCHIVE_PAGE_URL, dest);
+  // 3) stable site URL (direct file download, no expiry)
+  try {
+    await download(SITE_URL, dest);
+    if (sha256(dest) !== ARCHIVE_SHA) throw new Error('site archive checksum mismatch');
+    try { fs.copyFileSync(dest, path.join(MB_DIR, 'mb-src.tar.gz')); log('archive cached to _mb/ for future runs'); } catch (_) {}
+    log('archive checksum OK (site)');
+    return;
+  } catch (e) {
+    log(`site download failed: ${e.message}`);
+  }
+  // 4) tmpfiles fallback (page-scrape of a rotating token link)
+  log('falling back to tmpfiles');
+  await fetchTmpfiles(TMPFILES_PAGE_URL, dest);
   const got = sha256(dest);
   if (got !== ARCHIVE_SHA) throw new Error(`Archive checksum mismatch: ${got} != ${ARCHIVE_SHA}`);
-  // cache for future runs (committed with next status push)
   try { fs.copyFileSync(dest, path.join(MB_DIR, 'mb-src.tar.gz')); log('archive cached to _mb/ for future runs'); } catch (_) {}
   log('archive checksum OK');
 }
