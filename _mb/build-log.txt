@@ -211,3 +211,10 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 [+19s] using cached archive from _mb/mb-src.tar.gz
 [+19s] BUILD FAILED: cached archive checksum mismatch
 
+
+
+
+[moonlightbae-build 854cce4] Moonlightbae build FAILED
+ 2 files changed, 214 insertions(+), 2 deletions(-)
+
+[+20s] status pushed to branch
