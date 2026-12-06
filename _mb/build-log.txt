@@ -1842,3 +1842,10 @@ warning: `moonlightbae` (lib) generated 1 warning
 error: could not compile `moonlightbae` (lib) due to 9 previous errors; 1 warning emitted
 
 
+
+
+
+[moonlightbae-build 0870699] Moonlightbae build FAILED
+ 2 files changed, 1574 insertions(+), 2 deletions(-)
+
+[+351s] status pushed to branch
