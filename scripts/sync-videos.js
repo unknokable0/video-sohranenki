@@ -6,14 +6,12 @@
 // which checks out THIS branch and runs `node scripts/sync-videos.js` on ubuntu-latest.
 // GITHUB_TOKEN has contents:write; actions/checkout persists git credentials.
 //
-// What it does:
-//   1. Downloads the Moonlightbae source tarball (SHA256-gated) and extracts it.
-//   2. Installs mingw-w64 + NSIS; downloads Node.js 22 (linux for npm, win-x64 for bundling).
-//   3. npm ci + npm run build (SIWC devkit build, typecheck, sidecar esbuild bundle, vite build).
-//   4. Cross-compiles the Tauri 2 app to Windows (x86_64-pc-windows-gnu; falls back to cargo-xwin/MSVC).
-//   5. Assembles a REAL NSIS installer (makensis) with WebView2 bootstrapper, shortcuts, uninstaller.
-//   6. Publishes GitHub Release `moonlightbae-v1.0.0` with Moonlightbae-Setup-1.0.0-x64.exe.
-//   7. Writes _mb/build-status.json + _mb/build-log.txt back to this branch (push).
+// Source delivery: prefers _mb/src.part-01..15 (base64) if present in the checkout;
+// otherwise downloads the tarball via tmpfiles.org (page-scrape of a fresh token link,
+// SHA256-gated). Builds frontend+sidecar, cross-compiles Tauri 2 to Windows
+// (x86_64-pc-windows-gnu, falls back to cargo-xwin/MSVC), assembles a REAL NSIS
+// installer (makensis) with WebView2 bootstrapper/shortcuts/uninstaller, publishes
+// Release moonlightbae-v1.0.0, and pushes _mb/build-status.json + _mb/build-log.txt.
 
 'use strict';
 
@@ -26,10 +24,11 @@ const WS = process.cwd();
 const MB = path.join(WS, 'mb-src');
 const APP = path.join(MB, 'nexus-ai');
 const NSIS_DIR = path.join(WS, 'build', 'nsis');
-const LOG_PATH = path.join(WS, '_mb', 'build-log.txt');
-const STATUS_PATH = path.join(WS, '_mb', 'build-status.json');
+const MB_DIR = path.join(WS, '_mb');
+const LOG_PATH = path.join(MB_DIR, 'build-log.txt');
+const STATUS_PATH = path.join(MB_DIR, 'build-status.json');
 
-const ARCHIVE_URL = 'https://tmpfiles.org/dl/1796527764.48290efdfbd223d8/wOAhzjLsV2qJ/src.tar.gz';
+const ARCHIVE_PAGE_URL = 'https://tmpfiles.org/wOAhzjLsV2qJ/src.tar.gz';
 const ARCHIVE_SHA = '80c3d2b595d0a16b56a25d6d38dc5ca973afad2c8cd23927901fcf818718c0df';
 const NODE22_LINUX = 'https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz';
 const NODE22_WIN_EXE = 'https://nodejs.org/dist/v22.12.0/win-x64/node.exe';
@@ -39,6 +38,8 @@ const WEBVIEW2_NUGET = 'https://www.nuget.org/api/v2/package/Microsoft.Web.WebVi
 const REPO = 'unknokable0/video-sohranenki';
 const TAG = 'moonlightbae-v1.0.0';
 const ASSET_NAME = 'Moonlightbae-Setup-1.0.0-x64.exe';
+const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
+const EXPECTED_PARTS = 15;
 
 const logBuf = [];
 let t0 = Date.now();
@@ -49,7 +50,7 @@ function log(s) {
 }
 function flushLog() {
   try {
-    fs.mkdirSync(path.dirname(LOG_PATH), { recursive: true });
+    fs.mkdirSync(MB_DIR, { recursive: true });
     fs.writeFileSync(LOG_PATH, logBuf.join('\n').slice(-250000), 'utf8');
   } catch (e) { console.error('flushLog failed:', e.message); }
 }
@@ -69,39 +70,85 @@ function sh(cmd, opts = {}) {
 }
 function out(s) { logBuf.push(String(s).trimEnd()); return String(s); }
 
-async function download(url, dest) {
-  log(`download ${url}`);
-  const res = await fetch(url, { redirect: 'follow' });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  const buf = Buffer.from(await res.arrayBuffer());
-  fs.writeFileSync(dest, buf);
-  log(`saved ${dest} (${buf.length} bytes)`);
-  return buf;
+async function download(url, dest, tries = 3) {
+  for (let a = 1; a <= tries; a++) {
+    try {
+      log(`download (try ${a}) ${url}`);
+      const res = await fetch(url, { redirect: 'follow', headers: { 'User-Agent': UA } });
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+      const buf = Buffer.from(await res.arrayBuffer());
+      fs.writeFileSync(dest, buf);
+      log(`saved ${dest} (${buf.length} bytes)`);
+      return buf;
+    } catch (e) {
+      log(`download try ${a} failed: ${e.message}`);
+      if (a === tries) throw e;
+      await new Promise((r) => setTimeout(r, 4000));
+    }
+  }
 }
+
+// tmpfiles.org serves an HTML interstitial with a rotating tokenized /dl/ link.
+// Scrape a FRESH token link from the page, then download immediately.
+async function fetchTmpfiles(pageUrl, dest, tries = 4) {
+  for (let a = 1; a <= tries; a++) {
+    try {
+      log(`tmpfiles scrape (try ${a}) ${pageUrl}`);
+      const page = await fetch(pageUrl, { redirect: 'follow', headers: { 'User-Agent': UA } });
+      if (!page.ok) throw new Error(`page HTTP ${page.status}`);
+      const html = await page.text();
+      const m = /href="(https:\/\/tmpfiles\.org\/dl\/[^"]+)"/.exec(html);
+      if (!m) throw new Error('no /dl/ link found on page');
+      const res = await fetch(m[1], { redirect: 'follow', headers: { 'User-Agent': UA } });
+      if (!res.ok) throw new Error(`file HTTP ${res.status}`);
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (!(buf.length > 4 && buf[0] === 0x1f && buf[1] === 0x8b)) {
+        throw new Error(`not gzip (got ${buf.length} bytes starting ${buf.slice(0, 20).toString('latin1')})`);
+      }
+      fs.writeFileSync(dest, buf);
+      log(`archive downloaded: ${buf.length} bytes (fresh token)`);
+      return;
+    } catch (e) {
+      log(`tmpfiles try ${a} failed: ${e.message}`);
+      if (a === tries) throw e;
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+  }
+}
+
 function sha256(file) {
   return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 }
 
 // ---- git helpers -----------------------------------------------------------
-function git(cmd) {
-  return out(spawnSync('git', cmd, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, cwd: WS }).stdout || '');
+function git(args) {
+  const r = spawnSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, cwd: WS });
+  out(r.stdout || '');
+  return r;
 }
 function gitPushStatus(extraMsg) {
   try {
     git(['config', 'user.email', 'moonlightbae-bot@users.noreply.github.com']);
     git(['config', 'user.name', 'moonlightbae-bot']);
     flushLog();
-    git(['add', '_mb/build-status.json', '_mb/build-log.txt']);
-    const st = spawnSync('git', ['diff', '--cached', '--quiet'], { encoding: 'utf8', cwd: WS });
+    git(['add', '-A', '_mb']);
+    const st = git(['diff', '--cached', '--quiet']);
     if (st.status !== 0) {
       git(['commit', '-m', extraMsg || 'Moonlightbae build status']);
-      const pr = spawnSync('git', ['push', 'origin', 'HEAD'], { encoding: 'utf8', cwd: WS });
+      const pr = git(['push', 'origin', 'HEAD']);
       if (pr.status !== 0) log(`git push warning: ${(pr.stderr || '').slice(-500)}`);
       else log('status pushed to branch');
     } else {
       log('status: nothing to push');
     }
   } catch (e) { log(`gitPushStatus failed: ${e.message}`); }
+}
+function writeStatus(obj, msg) {
+  try {
+    fs.mkdirSync(MB_DIR, { recursive: true });
+    fs.writeFileSync(STATUS_PATH, JSON.stringify(obj, null, 2), 'utf8');
+    gitPushStatus(msg);
+  } catch (e) { log(`writeStatus failed: ${e.message}`); }
 }
 
 function ghToken() {
@@ -118,7 +165,7 @@ function ghToken() {
 }
 
 async function api(pathname, opts = {}, token) {
-  const res = await fetch(`https://api.github.com/${pathname}`, {
+  return fetch(`https://api.github.com/${pathname}`, {
     ...opts,
     headers: {
       Accept: 'application/vnd.github+json',
@@ -128,36 +175,152 @@ async function api(pathname, opts = {}, token) {
       ...(opts.headers || {}),
     },
   });
-  return res;
+}
+
+// ---- source delivery -------------------------------------------------------
+function assembleFromParts() {
+  const files = fs.readdirSync(MB_DIR).filter((f) => /^src\.part-\d+$/.test(f)).sort();
+  if (files.length !== EXPECTED_PARTS) return false;
+  log(`assembling archive from ${files.length} parts in _mb/`);
+  const b64 = files.map((f) => fs.readFileSync(path.join(MB_DIR, f), 'utf8')).join('');
+  const buf = Buffer.from(b64.replace(/\s+/g, ''), 'base64');
+  const dest = path.join(WS, 'mb-src.tar.gz');
+  fs.writeFileSync(dest, buf);
+  if (sha256(dest) !== ARCHIVE_SHA) throw new Error('parts-assembled archive checksum mismatch');
+  log('parts-assembled archive checksum OK');
+  return true;
+}
+
+async function obtainArchive() {
+  fs.mkdirSync(MB_DIR, { recursive: true });
+  const dest = path.join(WS, 'mb-src.tar.gz');
+  if (assembleFromParts()) return;
+  log('no complete parts set in _mb/ — falling back to tmpfiles download');
+  await fetchTmpfiles(ARCHIVE_PAGE_URL, dest);
+  const got = sha256(dest);
+  if (got !== ARCHIVE_SHA) throw new Error(`Archive checksum mismatch: ${got} != ${ARCHIVE_SHA}`);
+  log('archive checksum OK');
+}
+
+// ---- build helpers ---------------------------------------------------------
+function collectExes(targetDir, subdir) {
+  const cands = [];
+  const root = path.join(targetDir, subdir, 'release');
+  const walk = (d) => {
+    if (!fs.existsSync(d)) return;
+    for (const f of fs.readdirSync(d)) {
+      const p = path.join(d, f);
+      const st = fs.statSync(p);
+      if (st.isDirectory()) { if (f !== 'build' && f !== 'incremental' && f !== '.fingerprint') walk(p); }
+      else if (f.endsWith('.exe') && st.size > 1024 * 1024) cands.push(p);
+    }
+  };
+  walk(root);
+  if (!cands.length) throw new Error(`no .exe produced (${subdir})`);
+  return cands.find((p) => /moonlightbae/i.test(path.basename(p))) || cands[0];
+}
+
+function nsiScript() {
+  return [
+    '!define PRODUCT "Moonlightbae"',
+    'Name "Moonlightbae 1.0.0"',
+    'OutFile "Moonlightbae-Setup-1.0.0-x64.exe"',
+    'InstallDir "$LOCALAPPDATA\\Moonlightbae"',
+    'InstallDirRegKey HKCU "Software\\Moonlightbae" "InstallDir"',
+    'RequestExecutionLevel user',
+    'Unicode true',
+    'SetCompressor /SOLID lzma',
+    'ShowInstDetails show',
+    'ShowUnInstDetails show',
+    'BrandingText "Moonlightbae 1.0.0"',
+    '',
+    'Page directory',
+    'Page instfiles',
+    'UninstPage uninstConfirm',
+    'UninstPage instfiles',
+    '',
+    'Section "Install"',
+    '  SetOutPath "$INSTDIR"',
+    '  File /oname=Moonlightbae.exe "payload\\Moonlightbae.exe"',
+    '  File /oname=WebView2Loader.dll "payload\\WebView2Loader.dll"',
+    '  File /oname=app.ico "payload\\icon.ico"',
+    '  File /oname=MicrosoftEdgeWebview2Setup.exe "payload\\MicrosoftEdgeWebview2Setup.exe"',
+    '  File /oname=LICENSE.node "payload\\LICENSE.node"',
+    '  SetOutPath "$INSTDIR\\resources"',
+    '  File /oname=agent.mjs "payload\\resources\\agent.mjs"',
+    '  SetOutPath "$INSTDIR\\resources\\node"',
+    '  File /oname=node.exe "payload\\resources\\node\\node.exe"',
+    '  SetOutPath "$INSTDIR"',
+    '  ClearErrors',
+    '  ReadRegStr $0 HKLM "SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" "pv"',
+    '  IfErrors 0 webview_done',
+    '  ClearErrors',
+    '  ReadRegStr $0 HKCU "SOFTWARE\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" "pv"',
+    '  IfErrors 0 webview_done',
+    '  DetailPrint "Installing WebView2 Runtime (silent)..."',
+    '  ExecWait \'"$INSTDIR\\MicrosoftEdgeWebview2Setup.exe" /silent /install\'',
+    'webview_done:',
+    '  CreateDirectory "$SMPROGRAMS\\Moonlightbae"',
+    '  CreateShortCut "$SMPROGRAMS\\Moonlightbae\\Moonlightbae.lnk" "$INSTDIR\\Moonlightbae.exe" "" "$INSTDIR\\app.ico"',
+    '  CreateShortCut "$DESKTOP\\Moonlightbae.lnk" "$INSTDIR\\Moonlightbae.exe" "" "$INSTDIR\\app.ico"',
+    '  WriteUninstaller "$INSTDIR\\Uninstall Moonlightbae.exe"',
+    '  WriteRegStr HKCU "Software\\Moonlightbae" "InstallDir" "$INSTDIR"',
+    '  WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Moonlightbae" "DisplayName" "Moonlightbae"',
+    '  WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Moonlightbae" "DisplayVersion" "1.0.0"',
+    '  WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Moonlightbae" "Publisher" "Moonlightbae"',
+    '  WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Moonlightbae" "DisplayIcon" "$INSTDIR\\app.ico"',
+    '  WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Moonlightbae" "InstallLocation" "$INSTDIR"',
+    '  WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Moonlightbae" "UninstallString" \'"$INSTDIR\\Uninstall Moonlightbae.exe"\'',
+    'SectionEnd',
+    '',
+    'Section "Uninstall"',
+    '  Delete "$INSTDIR\\Moonlightbae.exe"',
+    '  Delete "$INSTDIR\\WebView2Loader.dll"',
+    '  Delete "$INSTDIR\\app.ico"',
+    '  Delete "$INSTDIR\\MicrosoftEdgeWebview2Setup.exe"',
+    '  Delete "$INSTDIR\\LICENSE.node"',
+    '  Delete "$INSTDIR\\resources\\agent.mjs"',
+    '  Delete "$INSTDIR\\resources\\node\\node.exe"',
+    '  RMDir "$INSTDIR\\resources\\node"',
+    '  RMDir "$INSTDIR\\resources"',
+    '  Delete "$DESKTOP\\Moonlightbae.lnk"',
+    '  Delete "$SMPROGRAMS\\Moonlightbae\\Moonlightbae.lnk"',
+    '  RMDir "$SMPROGRAMS\\Moonlightbae"',
+    '  Delete "$INSTDIR\\Uninstall Moonlightbae.exe"',
+    '  DeleteRegKey HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Moonlightbae"',
+    '  DeleteRegKey HKCU "Software\\Moonlightbae"',
+    '  RMDir "$INSTDIR"',
+    'SectionEnd',
+    '',
+  ].join('\n');
 }
 
 // ---- main ------------------------------------------------------------------
 (async () => {
-  let ok = false;
   try {
-    // 0) sanity
     log(`Moonlightbae builder started. workspace=${WS}`);
+    fs.mkdirSync(MB_DIR, { recursive: true });
+    writeStatus({ status: 'started', startedAt: new Date().toISOString() }, 'Moonlightbae build started');
 
     // 1) prerequisites
-    sh('sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends mingw-w64 nsis');
+    sh('sudo apt-get update -qq || (sleep 5 && sudo apt-get update -qq)');
+    sh('sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends mingw-w64 nsis || (sleep 5 && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends mingw-w64 nsis)');
     sh('which x86_64-w64-mingw32-gcc x86_64-w64-mingw32-windres makensis');
 
     // 2) source archive
-    sh(`rm -rf mb-src && mkdir -p mb-src build`);
-    await download(ARCHIVE_URL, path.join(WS, 'mb-src.tar.gz'));
-    const got = sha256(path.join(WS, 'mb-src.tar.gz'));
-    if (got !== ARCHIVE_SHA) throw new Error(`Archive checksum mismatch: ${got} != ${ARCHIVE_SHA}`);
-    log('archive checksum OK');
-    sh(`tar -xzf mb-src.tar.gz -C mb-src`);
+    sh('rm -rf mb-src && mkdir -p mb-src build');
+    await obtainArchive();
+    sh('tar -xzf mb-src.tar.gz -C mb-src');
     if (!fs.existsSync(path.join(APP, 'package.json'))) throw new Error('nexus-ai/package.json missing after extract');
+    writeStatus({ status: 'sources-ready', at: new Date().toISOString() }, 'Moonlightbae sources ready');
 
     // 3) Node.js 22 (linux, for npm) + win node.exe (bundled into the app)
-    sh(`curl -fsSL ${NODE22_LINUX} -o node22.tar.xz && tar -xJf node22.tar.xz -C . && mv node-v22.12.0-linux-x64 node22`);
+    sh('curl -fsSL ' + NODE22_LINUX + ' -o node22.tar.xz && tar -xJf node22.tar.xz -C . && mv node-v22.12.0-linux-x64 node22');
     const NPM = path.join(WS, 'node22', 'bin');
-    sh(`curl -fsSL ${NODE22_WIN_EXE} -o node-win.exe`);
+    sh('curl -fsSL ' + NODE22_WIN_EXE + ' -o node-win.exe');
     const nodeWinSize = fs.statSync(path.join(WS, 'node-win.exe')).size;
     if (nodeWinSize < 10 * 1024 * 1024) throw new Error(`win node.exe too small: ${nodeWinSize}`);
-    sh(`curl -fsSL ${NODE22_WIN_LICENSE} -o LICENSE.node`);
+    sh('curl -fsSL ' + NODE22_WIN_LICENSE + ' -o LICENSE.node');
 
     // 4) rust target
     sh('rustup target add x86_64-pc-windows-gnu');
@@ -168,27 +331,12 @@ async function api(pathname, opts = {}, token) {
     sh(`cd "${APP}" && npm run build`, { env: { ...process.env, ...pathEnv } });
     if (!fs.existsSync(path.join(APP, 'dist', 'index.html'))) throw new Error('vite build output missing (dist/index.html)');
     if (!fs.existsSync(path.join(APP, 'src-tauri', 'resources', 'agent.mjs'))) throw new Error('sidecar bundle missing (resources/agent.mjs)');
+    writeStatus({ status: 'frontend-built', at: new Date().toISOString() }, 'Moonlightbae frontend built');
 
     // 6) cargo build (windows-gnu primary, cargo-xwin fallback)
     let exePath = null;
     const targetDir = path.join(APP, 'target');
-    function collectExes(subdir) {
-      const cands = [];
-      const root = path.join(targetDir, subdir, 'release');
-      const walk = (d) => {
-        if (!fs.existsSync(d)) return;
-        for (const f of fs.readdirSync(d)) {
-          const p = path.join(d, f);
-          const st = fs.statSync(p);
-          if (st.isDirectory()) { if (f !== 'build' && f !== 'incremental' && f !== '.fingerprint') walk(p); }
-          else if (f.endsWith('.exe') && st.size > 1024 * 1024) cands.push(p);
-        }
-      };
-      walk(root);
-      if (!cands.length) throw new Error(`no .exe produced (${subdir})`);
-      return cands.find((p) => /moonlightbae/i.test(path.basename(p))) || cands[0];
-    }
-    function buildGnu() {
+    try {
       sh(`cd "${APP}/src-tauri" && cargo build --release --target x86_64-pc-windows-gnu -p moonlightbae`, {
         env: {
           ...process.env,
@@ -200,33 +348,27 @@ async function api(pathname, opts = {}, token) {
           RUSTFLAGS: '-C link-arg=-static',
         },
       });
-      exePath = collectExes('x86_64-pc-windows-gnu');
-    }
-    function buildXwin() {
-      sh(`cd "${APP}/src-tauri" && cargo install cargo-xwin --locked && cargo xwin build --release --target x86_64-pc-windows-msvc -p moonlightbae`, {
-        env: { ...process.env, ...pathEnv },
-      });
-      exePath = collectExes('x86_64-pc-windows-msvc');
-    }
-    try {
-      buildGnu();
+      exePath = collectExes(targetDir, 'x86_64-pc-windows-gnu');
       log('gnu build OK');
     } catch (e) {
       log(`gnu build FAILED: ${e.message.slice(-3000)}`);
       log('falling back to cargo-xwin (MSVC)...');
-      await 0;
-      buildXwin();
+      sh(`cd "${APP}/src-tauri" && cargo install cargo-xwin --locked && cargo xwin build --release --target x86_64-pc-windows-msvc -p moonlightbae`, {
+        env: { ...process.env, ...pathEnv },
+      });
+      exePath = collectExes(targetDir, 'x86_64-pc-windows-msvc');
       log('xwin build OK');
     }
     log(`app exe: ${exePath}`);
     const exeHead = fs.readFileSync(exePath).slice(0, 2).toString('latin1');
     if (exeHead !== 'MZ') throw new Error(`built exe lacks MZ header: ${exePath}`);
     if (fs.statSync(exePath).size < 1024 * 1024) throw new Error('built exe suspiciously small');
+    writeStatus({ status: 'rust-built', at: new Date().toISOString(), exe: path.basename(exePath), bytes: fs.statSync(exePath).size }, 'Moonlightbae Rust cross-build done');
 
     // 7) WebView2Loader.dll from NuGet
     await download(WEBVIEW2_NUGET, path.join(WS, 'webview2.zip'));
-    sh(`rm -rf webview2pkg && mkdir webview2pkg && cd webview2pkg && unzip -qq ../webview2.zip`);
-    sh(`DLL=$(find webview2pkg -name 'WebView2Loader.dll' -path '*x64*' | head -1); echo "loader: $DLL"; cp "$DLL" wv2loader.dll`);
+    sh('rm -rf webview2pkg && mkdir webview2pkg && cd webview2pkg && unzip -qq ../webview2.zip');
+    sh('DLL=$(find webview2pkg -name \'WebView2Loader.dll\' -path \'*x64*\' | head -1); echo "loader: $DLL"; cp "$DLL" wv2loader.dll');
     const loader = path.join(WS, 'wv2loader.dll');
     if (!fs.existsSync(loader)) throw new Error('WebView2Loader.dll not found in nuget package');
 
@@ -246,80 +388,8 @@ async function api(pathname, opts = {}, token) {
     fs.copyFileSync(path.join(WS, 'node-win.exe'), path.join(NSIS_DIR, 'payload', 'resources', 'node', 'node.exe'));
     fs.copyFileSync(path.join(APP, 'src-tauri', 'icons', 'icon.ico'), path.join(NSIS_DIR, 'payload', 'icon.ico'));
 
-    // 10) NSIS script (classic syntax)
-    const nsi = [
-      '!define PRODUCT "Moonlightbae"',
-      'Name "Moonlightbae 1.0.0"',
-      'OutFile "Moonlightbae-Setup-1.0.0-x64.exe"',
-      'InstallDir "$LOCALAPPDATA\\Moonlightbae"',
-      'InstallDirRegKey HKCU "Software\\Moonlightbae" "InstallDir"',
-      'RequestExecutionLevel user',
-      'Unicode true',
-      'SetCompressor /SOLID lzma',
-      'ShowInstDetails show',
-      'ShowUnInstDetails show',
-      'BrandingText "Moonlightbae 1.0.0"',
-      '',
-      'Page directory',
-      'Page instfiles',
-      'UninstPage uninstConfirm',
-      'UninstPage instfiles',
-      '',
-      'Section "Install"',
-      '  SetOutPath "$INSTDIR"',
-      '  File /oname=Moonlightbae.exe "payload\\Moonlightbae.exe"',
-      '  File /oname=WebView2Loader.dll "payload\\WebView2Loader.dll"',
-      '  File /oname=app.ico "payload\\icon.ico"',
-      '  File /oname=MicrosoftEdgeWebview2Setup.exe "payload\\MicrosoftEdgeWebview2Setup.exe"',
-      '  File /oname=LICENSE.node "payload\\LICENSE.node"',
-      '  SetOutPath "$INSTDIR\\resources"',
-      '  File /oname=agent.mjs "payload\\resources\\agent.mjs"',
-      '  SetOutPath "$INSTDIR\\resources\\node"',
-      '  File /oname=node.exe "payload\\resources\\node\\node.exe"',
-      '  SetOutPath "$INSTDIR"',
-      '  ClearErrors',
-      '  ReadRegStr $0 HKLM "SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" "pv"',
-      '  IfErrors 0 webview_done',
-      '  ClearErrors',
-      '  ReadRegStr $0 HKCU "SOFTWARE\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" "pv"',
-      '  IfErrors 0 webview_done',
-      '  DetailPrint "Installing WebView2 Runtime (silent)..."',
-      '  ExecWait \'"$INSTDIR\\MicrosoftEdgeWebview2Setup.exe" /silent /install\'',
-      'webview_done:',
-      '  CreateDirectory "$SMPROGRAMS\\Moonlightbae"',
-      '  CreateShortCut "$SMPROGRAMS\\Moonlightbae\\Moonlightbae.lnk" "$INSTDIR\\Moonlightbae.exe" "" "$INSTDIR\\app.ico"',
-      '  CreateShortCut "$DESKTOP\\Moonlightbae.lnk" "$INSTDIR\\Moonlightbae.exe" "" "$INSTDIR\\app.ico"',
-      '  WriteUninstaller "$INSTDIR\\Uninstall Moonlightbae.exe"',
-      '  WriteRegStr HKCU "Software\\Moonlightbae" "InstallDir" "$INSTDIR"',
-      '  WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Moonlightbae" "DisplayName" "Moonlightbae"',
-      '  WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Moonlightbae" "DisplayVersion" "1.0.0"',
-      '  WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Moonlightbae" "Publisher" "Moonlightbae"',
-      '  WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Moonlightbae" "DisplayIcon" "$INSTDIR\\app.ico"',
-      '  WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Moonlightbae" "InstallLocation" "$INSTDIR"',
-      '  WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Moonlightbae" "UninstallString" \'"$INSTDIR\\Uninstall Moonlightbae.exe"\'',
-      'SectionEnd',
-      '',
-      'Section "Uninstall"',
-      '  Delete "$INSTDIR\\Moonlightbae.exe"',
-      '  Delete "$INSTDIR\\WebView2Loader.dll"',
-      '  Delete "$INSTDIR\\app.ico"',
-      '  Delete "$INSTDIR\\MicrosoftEdgeWebview2Setup.exe"',
-      '  Delete "$INSTDIR\\LICENSE.node"',
-      '  Delete "$INSTDIR\\resources\\agent.mjs"',
-      '  Delete "$INSTDIR\\resources\\node\\node.exe"',
-      '  RMDir "$INSTDIR\\resources\\node"',
-      '  RMDir "$INSTDIR\\resources"',
-      '  Delete "$DESKTOP\\Moonlightbae.lnk"',
-      '  Delete "$SMPROGRAMS\\Moonlightbae\\Moonlightbae.lnk"',
-      '  RMDir "$SMPROGRAMS\\Moonlightbae"',
-      '  Delete "$INSTDIR\\Uninstall Moonlightbae.exe"',
-      '  DeleteRegKey HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Moonlightbae"',
-      '  DeleteRegKey HKCU "Software\\Moonlightbae"',
-      '  RMDir "$INSTDIR"',
-      'SectionEnd',
-      '',
-    ].join('\n');
-    fs.writeFileSync(path.join(NSIS_DIR, 'installer.nsi'), nsi, 'utf8');
+    // 10) NSIS script
+    fs.writeFileSync(path.join(NSIS_DIR, 'installer.nsi'), nsiScript(), 'utf8');
 
     // 11) makensis
     sh(`cd "${NSIS_DIR}" && makensis -V2 installer.nsi`);
@@ -333,16 +403,14 @@ async function api(pathname, opts = {}, token) {
     log(`INSTALLER OK: ${installer} (${size} bytes) sha256=${isum}`);
 
     // 12) status + release
-    ok = true;
-    fs.writeFileSync(STATUS_PATH, JSON.stringify({
+    writeStatus({
       status: 'ok',
       finishedAt: new Date().toISOString(),
       installer: ASSET_NAME,
       bytes: size,
       sha256: isum,
       tag: TAG,
-    }, null, 2));
-    gitPushStatus('Moonlightbae build succeeded');
+    }, 'Moonlightbae build succeeded');
 
     const token = ghToken();
     if (!token) throw new Error('no token for release API');
@@ -387,18 +455,19 @@ async function api(pathname, opts = {}, token) {
     log(`asset uploaded: ${ASSET_NAME}`);
     log(`RELEASE: https://github.com/${REPO}/releases/tag/${TAG}`);
   } catch (e) {
-    ok = false;
     log(`BUILD FAILED: ${e.message}`);
-    try {
-      fs.writeFileSync(STATUS_PATH, JSON.stringify({
-        status: 'failed',
-        finishedAt: new Date().toISOString(),
-        error: String(e.message).slice(0, 4000),
-      }, null, 2));
-      gitPushStatus('Moonlightbae build FAILED');
-    } catch (e2) { log(`status write failed: ${e2.message}`); }
+    writeStatus({
+      status: 'failed',
+      finishedAt: new Date().toISOString(),
+      error: String(e.message).slice(0, 4000),
+    }, 'Moonlightbae build FAILED');
     process.exitCode = 1;
   } finally {
     flushLog();
+    try {
+      git(['add', '-A', '_mb']);
+      const st = git(['diff', '--cached', '--quiet']);
+      if (st.status !== 0) { git(['commit', '-m', 'Moonlightbae build log']); git(['push', 'origin', 'HEAD']); }
+    } catch (_) {}
   }
 })();
