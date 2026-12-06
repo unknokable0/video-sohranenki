@@ -1,6 +1,8 @@
 {
-  "status": "rust-built",
-  "at": "2026-12-06T16:48:10.745Z",
-  "exe": "moonlightbae.exe",
-  "bytes": 26081969
+  "status": "ok",
+  "finishedAt": "2026-12-06T16:48:48.122Z",
+  "installer": "Moonlightbae-Setup-1.0.0-x64.exe",
+  "bytes": 28531643,
+  "sha256": "628499bc4ca18096ef244332698e44b0411ade7ccc68b880cb2922c3ce34b65f",
+  "tag": "moonlightbae-v1.0.0"
 }

@@ -907,3 +907,20 @@ warning: `moonlightbae` (lib) generated 1 warning (run `cargo fix --lib -p moonl
 [+192s] gnu build OK
 [+192s] app exe: /home/runner/work/video-sohranenki/video-sohranenki/mb-src/nexus-ai/target/x86_64-pc-windows-gnu/release/moonlightbae.exe
 
+
+
+
+[moonlightbae-build c8220a7] Moonlightbae Rust cross-build done
+ 2 files changed, 645 insertions(+), 2 deletions(-)
+
+[+193s] status pushed to branch
+[+193s] download (try 1) https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2
+[+193s] saved /home/runner/work/video-sohranenki/video-sohranenki/webview2.zip (9829410 bytes)
+[+193s] $ rm -rf webview2pkg && mkdir webview2pkg && cd webview2pkg && unzip -qq ../webview2.zip
+[+194s] $ DLL=$(find webview2pkg -name 'WebView2Loader.dll' -path '*x64*' | head -1); echo "loader: $DLL"; cp "$DLL" wv2loader.dll
+loader: webview2pkg/runtimes/win-x64/native/WebView2Loader.dll
+[+194s] download (try 1) https://go.microsoft.com/fwlink/?linkid=2124703
+[+194s] saved /home/runner/work/video-sohranenki/video-sohranenki/MicrosoftEdgeWebview2Setup.exe (1846536 bytes)
+[+194s] $ cd "/home/runner/work/video-sohranenki/video-sohranenki/build/nsis" && makensis -V2 installer.nsi
+[+229s] INSTALLER OK: /home/runner/work/video-sohranenki/video-sohranenki/build/nsis/Moonlightbae-Setup-1.0.0-x64.exe (28531643 bytes) sha256=628499bc4ca18096ef244332698e44b0411ade7ccc68b880cb2922c3ce34b65f
+
