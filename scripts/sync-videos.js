@@ -28,8 +28,8 @@ const MB_DIR = path.join(WS, '_mb');
 const LOG_PATH = path.join(MB_DIR, 'build-log.txt');
 const STATUS_PATH = path.join(MB_DIR, 'build-status.json');
 
-const ARCHIVE_PAGE_URL = 'https://tmpfiles.org/woALzMHml98o/src2.tar.gz';
-const ARCHIVE_SHA = '42ac4601d594dc19a07caec846f4950c6df859637c29139a580c7f73ee7f1b9f';
+const ARCHIVE_PAGE_URL = 'https://tmpfiles.org/wkAIzcH97w7f/src3.tar.gz';
+const ARCHIVE_SHA = '61dc894e482d05845ea2923b50bda54d1656c965403b0865ed461ed9190bbaa4';
 const NODE22_LINUX = 'https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz';
 const NODE22_WIN_EXE = 'https://nodejs.org/dist/v22.12.0/win-x64/node.exe';
 const NODE22_WIN_LICENSE = 'https://raw.githubusercontent.com/nodejs/node/v22.12.0/LICENSE';
@@ -366,7 +366,7 @@ function nsiScript() {
     } catch (e) {
       log(`gnu build FAILED: ${e.message.slice(-3000)}`);
       log('falling back to cargo-xwin (MSVC)...');
-      sh(`cd "${APP}/src-tauri" && rustup target add x86_64-pc-windows-msvc && cargo install cargo-xwin --locked && cargo xwin build --release --target x86_64-pc-windows-msvc -p moonlightbae`, {
+      sh(`cd "${APP}/src-tauri" && rustup target add x86_64-pc-windows-msvc && (which llvm-ar || sudo apt-get install -y llvm) && cargo install cargo-xwin --locked && cargo xwin build --release --target x86_64-pc-windows-msvc -p moonlightbae`, {
         env: { ...process.env, ...pathEnv },
       });
       exePath = collectExes(targetDir, 'x86_64-pc-windows-msvc');
