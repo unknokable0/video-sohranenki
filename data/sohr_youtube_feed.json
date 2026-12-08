@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1796706484,
+  "generatedAtEpoch": 1796748670,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -319,6 +319,16 @@
       "channelUrl": "https://www.youtube.com/@beerloga_t2x2",
       "videos": [
         {
+          "videoId": "IeBuD3cUSdY",
+          "title": "T2x2 ПРО ИТОГИ ГОДА за 2026 ГОД",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 1328,
+          "thumbnailUrl": "https://i.ytimg.com/vi/IeBuD3cUSdY/hqdefault.jpg"
+        },
+        {
           "videoId": "d5Ixc0onesk",
           "title": "T2x2 UNBOXES TOYS FROM THAILAND",
           "description": "",
@@ -607,16 +617,6 @@
           "publishedLabel": "",
           "durationSeconds": 3363,
           "thumbnailUrl": "https://i.ytimg.com/vi/Td5Vs205Q3c/hqdefault.jpg"
-        },
-        {
-          "videoId": "Y9TsSxLGsJE",
-          "title": "T2x2 WATCHES: Stop at All Costs / 4 Wild Chases",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 1320,
-          "thumbnailUrl": "https://i.ytimg.com/vi/Y9TsSxLGsJE/hqdefault.jpg"
         }
       ]
     }
