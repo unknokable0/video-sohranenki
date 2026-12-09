@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1796748670,
+  "generatedAtEpoch": 1796784184,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -319,8 +319,18 @@
       "channelUrl": "https://www.youtube.com/@beerloga_t2x2",
       "videos": [
         {
+          "videoId": "ZtJgSi9VYEs",
+          "title": "T2x2 WATCHES: How teachers SPOT students cheating (it's so easy)",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 1925,
+          "thumbnailUrl": "https://i.ytimg.com/vi/ZtJgSi9VYEs/hqdefault.jpg"
+        },
+        {
           "videoId": "IeBuD3cUSdY",
-          "title": "T2x2 ПРО ИТОГИ ГОДА за 2026 ГОД",
+          "title": "T2x2 2026 Year in Review",
           "description": "",
           "publishedAt": 0,
           "publishedExact": false,
@@ -607,16 +617,6 @@
           "publishedLabel": "",
           "durationSeconds": 1841,
           "thumbnailUrl": "https://i.ytimg.com/vi/qvA60R2t9kw/hqdefault.jpg"
-        },
-        {
-          "videoId": "Td5Vs205Q3c",
-          "title": "T2x2 ABOUT THE STREAM in TOTAL DARKNESS at DIPINS'",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 3363,
-          "thumbnailUrl": "https://i.ytimg.com/vi/Td5Vs205Q3c/hqdefault.jpg"
         }
       ]
     }
