@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1797300303,
+  "generatedAtEpoch": 1797371329,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -319,6 +319,26 @@
       "channelUrl": "https://www.youtube.com/@beerloga_t2x2",
       "videos": [
         {
+          "videoId": "0gNLLf2ZixU",
+          "title": "T2x2 WATCHES: I Replied to My Biggest Haters",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 1723,
+          "thumbnailUrl": "https://i.ytimg.com/vi/0gNLLf2ZixU/hqdefault.jpg"
+        },
+        {
+          "videoId": "NrivnxQGveQ",
+          "title": "T2x2 WATCHES: HERE IS WHAT WE BOUGHT ON ALIEXPRESS",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 1531,
+          "thumbnailUrl": "https://i.ytimg.com/vi/NrivnxQGveQ/hqdefault.jpg"
+        },
+        {
           "videoId": "ZtJgSi9VYEs",
           "title": "T2x2 WATCHES: How teachers SPOT students cheating (it's so easy)",
           "description": "",
@@ -597,26 +617,6 @@
           "publishedLabel": "",
           "durationSeconds": 1049,
           "thumbnailUrl": "https://i.ytimg.com/vi/77Gitv4JlWI/hqdefault.jpg"
-        },
-        {
-          "videoId": "bILlh1I0TQc",
-          "title": "T2x2 WATCHES: THE ICEBERG OF CREEPY VKONTAKTE PAGES 4",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 1325,
-          "thumbnailUrl": "https://i.ytimg.com/vi/bILlh1I0TQc/hqdefault.jpg"
-        },
-        {
-          "videoId": "qvA60R2t9kw",
-          "title": "T2x2 WATCHES: 10 Most UNUSUAL pets people actually keep",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 1841,
-          "thumbnailUrl": "https://i.ytimg.com/vi/qvA60R2t9kw/hqdefault.jpg"
         }
       ]
     }
