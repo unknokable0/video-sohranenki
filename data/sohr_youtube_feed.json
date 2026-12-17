@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1797522752,
+  "generatedAtEpoch": 1797539860,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -319,6 +319,16 @@
       "channelUrl": "https://www.youtube.com/@beerloga_t2x2",
       "videos": [
         {
+          "videoId": "dnN2ER-hPiQ",
+          "title": "T2x2 WATCHES: VANZAI - THE FALL OF A LEGEND..? WHAT HAPPENED?",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 1452,
+          "thumbnailUrl": "https://i.ytimg.com/vi/dnN2ER-hPiQ/hqdefault.jpg"
+        },
+        {
           "videoId": "ZQKSinrPKEY",
           "title": "T2x2 WATCHES: I visited the POOREST region in Russia...",
           "description": "",
@@ -607,16 +617,6 @@
           "publishedLabel": "",
           "durationSeconds": 13048,
           "thumbnailUrl": "https://i.ytimg.com/vi/XFyTc-_zsF0/hqdefault.jpg"
-        },
-        {
-          "videoId": "BlRVaeRkv3o",
-          "title": "T2x2 СМОТРИТ: ВЕРИТИ™ ЭТО НОВЫЙ FNAF™/ МозгоВзрыв №67 + ШОРТСЫ",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 2256,
-          "thumbnailUrl": "https://i.ytimg.com/vi/BlRVaeRkv3o/hqdefault.jpg"
         }
       ]
     }
