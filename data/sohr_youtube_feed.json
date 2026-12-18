@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1797539860,
+  "generatedAtEpoch": 1797554705,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -319,6 +319,16 @@
       "channelUrl": "https://www.youtube.com/@beerloga_t2x2",
       "videos": [
         {
+          "videoId": "46Q81G6Fusw",
+          "title": "T2x2 PLAYS HORROR MODPACK in MINECRAFT with SPIDERS",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 4849,
+          "thumbnailUrl": "https://i.ytimg.com/vi/46Q81G6Fusw/hqdefault.jpg"
+        },
+        {
           "videoId": "dnN2ER-hPiQ",
           "title": "T2x2 WATCHES: VANZAI - THE FALL OF A LEGEND..? WHAT HAPPENED?",
           "description": "",
@@ -607,16 +617,6 @@
           "publishedLabel": "",
           "durationSeconds": 2439,
           "thumbnailUrl": "https://i.ytimg.com/vi/6F6GMsedIfo/hqdefault.jpg"
-        },
-        {
-          "videoId": "XFyTc-_zsF0",
-          "title": "T2x2 ЧИСТИТ КАРТОШКУ ЧТОБЫ ВЫЖИТЬ / Potato Please",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 13048,
-          "thumbnailUrl": "https://i.ytimg.com/vi/XFyTc-_zsF0/hqdefault.jpg"
         }
       ]
     }
