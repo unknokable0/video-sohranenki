@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1797602357,
+  "generatedAtEpoch": 1797620377,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -319,6 +319,16 @@
       "channelUrl": "https://www.youtube.com/@beerloga_t2x2",
       "videos": [
         {
+          "videoId": "QS7UZBr-Ykw",
+          "title": "T2x2 REACTS: TRUE or FALSE? New Year's Quiz: 50 Facts About Winter and New Year! 🎄❄️ / Emoji Cool",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 2027,
+          "thumbnailUrl": "https://i.ytimg.com/vi/QS7UZBr-Ykw/hqdefault.jpg"
+        },
+        {
           "videoId": "kJ5LP8PFvG0",
           "title": "T2x2 WATCHES: All the effects of OBESITY on your body",
           "description": "",
@@ -607,16 +617,6 @@
           "publishedLabel": "",
           "durationSeconds": 2971,
           "thumbnailUrl": "https://i.ytimg.com/vi/SAR3CnL9HkQ/hqdefault.jpg"
-        },
-        {
-          "videoId": "wi204lJGVUc",
-          "title": "T2x2 WATCHES: 45 NEW FINDS from Aliexpress, PRODUCTS That Will Totally BLOW YOUR MIND",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 1809,
-          "thumbnailUrl": "https://i.ytimg.com/vi/wi204lJGVUc/hqdefault.jpg"
         }
       ]
     }
