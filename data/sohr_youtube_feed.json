@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1797709957,
+  "generatedAtEpoch": 1797721791,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -9,6 +9,16 @@
       "avatarUrl": "",
       "channelUrl": "https://www.youtube.com/@T2x2_stream",
       "videos": [
+        {
+          "videoId": "G6jGMBwua88",
+          "title": "UNDERGROUND DEVOURER | T2x2 PLAYS HORROR MINECRAFT MODPACK WITH SPIDERS #2",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 6867,
+          "thumbnailUrl": "https://i.ytimg.com/vi/G6jGMBwua88/hqdefault.jpg"
+        },
         {
           "videoId": "3el0F-bkPoo",
           "title": "There will be no buyout | T2x2 with Kents plays in Standard Procedures",
@@ -298,16 +308,6 @@
           "publishedLabel": "",
           "durationSeconds": 4033,
           "thumbnailUrl": "https://i.ytimg.com/vi/9J0xtorj7qo/hqdefault.jpg"
-        },
-        {
-          "videoId": "BVI44I0j_zI",
-          "title": "НОВЫЕ СВЯЗИ | T2x2 ИГРАЕТ В Grand Theft Auto VI #4",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 20824,
-          "thumbnailUrl": "https://i.ytimg.com/vi/BVI44I0j_zI/hqdefault.jpg"
         }
       ]
     },
@@ -319,8 +319,18 @@
       "channelUrl": "https://www.youtube.com/@beerloga_t2x2",
       "videos": [
         {
+          "videoId": "G-indXUWH2A",
+          "title": "T2x2 ИГРАЕТ в ХОРРОР СБОРКУ в МАЙНКРАФТ с ПАУКАМИ #2",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 7184,
+          "thumbnailUrl": "https://i.ytimg.com/vi/G-indXUWH2A/hqdefault.jpg"
+        },
+        {
           "videoId": "XzMHZPzFNjI",
-          "title": "T2x2 СМОТРИТ: ПОБЕГ ИЗ ТЮРЬМЫ / National Geographic",
+          "title": "T2x2 WATCHES: PRISON BREAK / National Geographic",
           "description": "",
           "publishedAt": 0,
           "publishedExact": false,
@@ -607,16 +617,6 @@
           "publishedLabel": "",
           "durationSeconds": 4286,
           "thumbnailUrl": "https://i.ytimg.com/vi/8ZC13JklFXk/hqdefault.jpg"
-        },
-        {
-          "videoId": "WwoU0SGxNGA",
-          "title": "T2x2 OPENS CASES and PLAYS CS 2",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 6094,
-          "thumbnailUrl": "https://i.ytimg.com/vi/WwoU0SGxNGA/hqdefault.jpg"
         }
       ]
     }
