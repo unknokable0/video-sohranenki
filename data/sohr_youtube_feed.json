@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1797646653,
+  "generatedAtEpoch": 1797672216,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -9,6 +9,16 @@
       "avatarUrl": "",
       "channelUrl": "https://www.youtube.com/@T2x2_stream",
       "videos": [
+        {
+          "videoId": "3el0F-bkPoo",
+          "title": "There will be no buyout | T2x2 with Kents plays in Standard Procedures",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 4071,
+          "thumbnailUrl": "https://i.ytimg.com/vi/3el0F-bkPoo/hqdefault.jpg"
+        },
         {
           "videoId": "HteF2SQ6e9s",
           "title": "TRUE or FALSE? New Year's Quiz: 50 Facts About Winter and New Year! 🎄❄️ Emoji Cool | REACTION T2X2",
@@ -298,16 +308,6 @@
           "publishedLabel": "",
           "durationSeconds": 20824,
           "thumbnailUrl": "https://i.ytimg.com/vi/BVI44I0j_zI/hqdefault.jpg"
-        },
-        {
-          "videoId": "1DLUBnf_c2s",
-          "title": "ГОРЯЧЕЕ ОГРАБЛЕНИЕ | T2x2 ИГРАЕТ В Grand Theft Auto VI #3",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 20712,
-          "thumbnailUrl": "https://i.ytimg.com/vi/1DLUBnf_c2s/hqdefault.jpg"
         }
       ]
     },
