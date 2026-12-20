@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1797779862,
+  "generatedAtEpoch": 1797797355,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -319,6 +319,26 @@
       "channelUrl": "https://www.youtube.com/@beerloga_t2x2",
       "videos": [
         {
+          "videoId": "tMN0B-buqkQ",
+          "title": "T2x2 СМОТРИТ: ЭТО РОЖДЕСТВО ОНИ ЗАПОМНЯТ НАДОЛГО",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 4750,
+          "thumbnailUrl": "https://i.ytimg.com/vi/tMN0B-buqkQ/hqdefault.jpg"
+        },
+        {
+          "videoId": "VGlo6salWww",
+          "title": "T2x2 WATCHES: Car Accidents. Dashcam compilation for 12/18/2026 December 2026",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 1190,
+          "thumbnailUrl": "https://i.ytimg.com/vi/VGlo6salWww/hqdefault.jpg"
+        },
+        {
           "videoId": "G-indXUWH2A",
           "title": "T2x2 ИГРАЕТ в ХОРРОР СБОРКУ в МАЙНКРАФТ с ПАУКАМИ #2",
           "description": "",
@@ -597,26 +617,6 @@
           "publishedLabel": "",
           "durationSeconds": 24850,
           "thumbnailUrl": "https://i.ytimg.com/vi/-ORDPL64KHg/hqdefault.jpg"
-        },
-        {
-          "videoId": "nV7RQNfpPsg",
-          "title": "T2x2 ИГРАЕТ в GTA 6 #2",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 16464,
-          "thumbnailUrl": "https://i.ytimg.com/vi/nV7RQNfpPsg/hqdefault.jpg"
-        },
-        {
-          "videoId": "8ZC13JklFXk",
-          "title": "T2x2 PLAYS GTA 6",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 4286,
-          "thumbnailUrl": "https://i.ytimg.com/vi/8ZC13JklFXk/hqdefault.jpg"
         }
       ]
     }
