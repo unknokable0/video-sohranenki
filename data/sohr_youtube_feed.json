@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1797985968,
+  "generatedAtEpoch": 1798010466,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -319,6 +319,16 @@
       "channelUrl": "https://www.youtube.com/@beerloga_t2x2",
       "videos": [
         {
+          "videoId": "tA9SVQJe-m0",
+          "title": "T2x2 WATCHES: DO NOT EAT THIS",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 2454,
+          "thumbnailUrl": "https://i.ytimg.com/vi/tA9SVQJe-m0/hqdefault.jpg"
+        },
+        {
           "videoId": "zi5rAeOCXeM",
           "title": "T2x2 WATCHES: I regret buying a TICKET to Slay 2026 so much…",
           "description": "",
@@ -607,16 +617,6 @@
           "publishedLabel": "",
           "durationSeconds": 27100,
           "thumbnailUrl": "https://i.ytimg.com/vi/yh-SnhQ5iN4/hqdefault.jpg"
-        },
-        {
-          "videoId": "gV8UBeojMG8",
-          "title": "T2x2 ИГРАЕТ в GTA 6 #4",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 30553,
-          "thumbnailUrl": "https://i.ytimg.com/vi/gV8UBeojMG8/hqdefault.jpg"
         }
       ]
     }
