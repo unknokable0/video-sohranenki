@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1798080220,
+  "generatedAtEpoch": 1798108632,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -319,6 +319,16 @@
       "channelUrl": "https://www.youtube.com/@beerloga_t2x2",
       "videos": [
         {
+          "videoId": "5FZv9rFD_x0",
+          "title": "НОВОГОДНЯЯ СТРИМХАТА T2x2 / СТИНТ, МАЗЕЛЛОВ, ДРЕЙК, БРАТИШКИН, ДЕРЗКО, ДИПИНС, ЖОЖО, КОРЯ И ДР",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 12537,
+          "thumbnailUrl": "https://i.ytimg.com/vi/5FZv9rFD_x0/hqdefault.jpg"
+        },
+        {
           "videoId": "tA9SVQJe-m0",
           "title": "T2x2 WATCHES: DO NOT EAT THIS",
           "description": "",
@@ -607,16 +617,6 @@
           "publishedLabel": "",
           "durationSeconds": 244,
           "thumbnailUrl": "https://i.ytimg.com/vi/tdutOSRNRMY/hqdefault.jpg"
-        },
-        {
-          "videoId": "yh-SnhQ5iN4",
-          "title": "T2x2 ИГРАЕТ в GTA 6 #5",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 27100,
-          "thumbnailUrl": "https://i.ytimg.com/vi/yh-SnhQ5iN4/hqdefault.jpg"
         }
       ]
     }
