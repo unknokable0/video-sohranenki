@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1798168327,
+  "generatedAtEpoch": 1798195530,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -319,6 +319,16 @@
       "channelUrl": "https://www.youtube.com/@beerloga_t2x2",
       "videos": [
         {
+          "videoId": "x92jKVgH490",
+          "title": "T2x2 LOOKS AT GOOGLE MAPS",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 3605,
+          "thumbnailUrl": "https://i.ytimg.com/vi/x92jKVgH490/hqdefault.jpg"
+        },
+        {
           "videoId": "4MJXlYtOYeo",
           "title": "T2x2 СМОТРИТ: ПЯТЕРКА ПОПАЛ В ХОГВАРТС! Гарри Поттер и Похититель онлайна (ФИЛЬМ 2026)",
           "description": "",
@@ -607,16 +617,6 @@
           "publishedLabel": "",
           "durationSeconds": 994,
           "thumbnailUrl": "https://i.ytimg.com/vi/HC_1LfmqHO4/hqdefault.jpg"
-        },
-        {
-          "videoId": "RBtve-XD07E",
-          "title": "T2x2 WATCHES: WHAT'S GOING ON OVER THERE",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 4474,
-          "thumbnailUrl": "https://i.ytimg.com/vi/RBtve-XD07E/hqdefault.jpg"
         }
       ]
     }
