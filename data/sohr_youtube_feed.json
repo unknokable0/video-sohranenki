@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1798420739,
+  "generatedAtEpoch": 1798451746,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -9,6 +9,16 @@
       "avatarUrl": "",
       "channelUrl": "https://www.youtube.com/@T2x2_stream",
       "videos": [
+        {
+          "videoId": "BXk3xaZ5cos",
+          "title": "ДНД В СЕТТИНГЕ GTA VI | T2x2, Stintik, mazellovvv, drakeoffc ИГРАЮТ В Vice DnD",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 17306,
+          "thumbnailUrl": "https://i.ytimg.com/vi/BXk3xaZ5cos/hqdefault.jpg"
+        },
         {
           "videoId": "rRKTKSR2eVE",
           "title": "I Made a 1,100 lb Giant Gingerbread House | T2X2 REACTION",
@@ -298,16 +308,6 @@
           "publishedLabel": "",
           "durationSeconds": 10576,
           "thumbnailUrl": "https://i.ytimg.com/vi/3I3O9pEvW6c/hqdefault.jpg"
-        },
-        {
-          "videoId": "nrz632sXrpE",
-          "title": "LAUGHED, LOST | T2x2 WATCHES MEMES",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 2335,
-          "thumbnailUrl": "https://i.ytimg.com/vi/nrz632sXrpE/hqdefault.jpg"
         }
       ]
     },
