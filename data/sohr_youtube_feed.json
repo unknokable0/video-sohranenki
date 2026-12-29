@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1798548309,
+  "generatedAtEpoch": 1798577455,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -319,6 +319,16 @@
       "channelUrl": "https://www.youtube.com/@beerloga_t2x2",
       "videos": [
         {
+          "videoId": "cWP06gGsuSU",
+          "title": "T2x2 WATCHES: BeamNG.Drive Realistic Crashes #73",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 2385,
+          "thumbnailUrl": "https://i.ytimg.com/vi/cWP06gGsuSU/hqdefault.jpg"
+        },
+        {
           "videoId": "1gAbLvSG0kk",
           "title": "T2x2 REACTS: I Made a 500 kg Giant Gingerbread House",
           "description": "",
@@ -607,16 +617,6 @@
           "publishedLabel": "",
           "durationSeconds": 2528,
           "thumbnailUrl": "https://i.ytimg.com/vi/GIa3IOFeoIA/hqdefault.jpg"
-        },
-        {
-          "videoId": "60HO69tVp8I",
-          "title": "T2x2 WATCHING: Don't Say What I Said! (Part 8) 🚫🗣️ / Can You Beat Me? / EMOJI COOL",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 1182,
-          "thumbnailUrl": "https://i.ytimg.com/vi/60HO69tVp8I/hqdefault.jpg"
         }
       ]
     }
