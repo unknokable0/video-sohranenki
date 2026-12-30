@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAtEpoch": 1798622998,
+  "generatedAtEpoch": 1798652692,
   "channels": [
     {
       "channelId": "UC5AvrWA9E3DvFyy4qjuXtNA",
@@ -319,6 +319,16 @@
       "channelUrl": "https://www.youtube.com/@beerloga_t2x2",
       "videos": [
         {
+          "videoId": "_INAq4DGY0E",
+          "title": "T2x2 СМОТРИТ: ЕСЛИ БЫ ВАНЗАЙ НЕ БЫЛ ТЕРПИЛОЙ",
+          "description": "",
+          "publishedAt": 0,
+          "publishedExact": false,
+          "publishedLabel": "",
+          "durationSeconds": 419,
+          "thumbnailUrl": "https://i.ytimg.com/vi/_INAq4DGY0E/hqdefault.jpg"
+        },
+        {
           "videoId": "Hvv3SZRzJUs",
           "title": "SANTA CLAUS T2x2 SAVES NEW YEAR",
           "description": "",
@@ -607,16 +617,6 @@
           "publishedLabel": "",
           "durationSeconds": 3625,
           "thumbnailUrl": "https://i.ytimg.com/vi/JSin-YyeUdU/hqdefault.jpg"
-        },
-        {
-          "videoId": "T8Io5Pydf68",
-          "title": "T2x2 TRYING NOT TO LAUGH AT SUBSCRIBERS' VIDEOS #13",
-          "description": "",
-          "publishedAt": 0,
-          "publishedExact": false,
-          "publishedLabel": "",
-          "durationSeconds": 2630,
-          "thumbnailUrl": "https://i.ytimg.com/vi/T8Io5Pydf68/hqdefault.jpg"
         }
       ]
     }
